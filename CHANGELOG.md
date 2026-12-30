@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Minor** (`1.1.0`): New fiscal years added, or batches of newly identified/reclassified acts.
 - **Patch** (`1.0.1`): Typo fixes, corrected dates/citations, or repaired GovInfo links.
 
+## [1.1.2] - 2026-12-30
+
+### Changed
+- Archival metadata release to trigger Zenodo DOI minting after enabling GitHub–Zenodo integration. The dataset (`data/regular_appropriations_acts.csv`, `2,239` entries across `1,976` unique enacted laws, `810,857` bytes, SHA-256 `91ada02610fc44f01e0f7bd6575bcfb2e05c25f6ce052ccc9e0a44b0cc4a47c7`) and removals log are byte-identical to `v1.1.1`.
+
 ## [1.1.1] - 2026-12-30
 
 ### Fixed

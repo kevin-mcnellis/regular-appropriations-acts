@@ -1,6 +1,6 @@
 # Data Dictionary — `regular_appropriations_acts.csv`
 
-**Release:** `v1.1.1` (`2026-12-30`)  
+**Release:** `v1.1.2` (`2026-12-30`)  
 **Coverage:** `CY1789` through `FY2026` (`1789-09-29` to `2026-04-30`)  
 **Dimensions:** `2,239` data rows (`2,240` lines including header) × `8` columns, covering `1,976` unique `citation` values
 
