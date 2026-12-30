@@ -1,14 +1,14 @@
 # Regular Appropriations Acts, 1789–2026
 
-The goal of this roster is to provide an authoritative list of the annual appropriations acts enacted since the First Congress through fiscal year 2026. This version is 1.1.0, released December 30, 2026, at [kevinmcnellis.com/regular-appropriations](https://www.kevinmcnellis.com/regular-appropriations/). The original December 17, 2026 release remains archived at tag [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0).
+The goal of this roster is to provide an authoritative list of the annual appropriations acts enacted since the First Congress through fiscal year 2026. This version is 1.1.1, released December 30, 2026, at [kevinmcnellis.com/regular-appropriations](https://www.kevinmcnellis.com/regular-appropriations/). The original December 17, 2026 release remains archived at tag [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0).
 
 The catalog contains 2,239 entries for 1,976 annual appropriations laws, and each entry links to the official statutory text of each act from the Government Publishing Office's (GPO) GovInfo.
 
 ## What is in this repository
 
-The roster can be accessed at [`data/regular_appropriations_acts.csv`](data/regular_appropriations_acts.csv). [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) explains the column formats, row counts, and edge cases, and [`CHANGELOG.md`](CHANGELOG.md) tracks changes across releases. [`corrections/removals_2026-12-30.csv`](corrections/removals_2026-12-30.csv) lists every row removed between `v1.0.0` and `v1.1.0` with its category and rationale, and [`scripts/apply_corrections.py`](scripts/apply_corrections.py) reproduces `v1.1.0` deterministically from `v1.0.0` (verified by [`tests/test_apply_corrections.py`](tests/test_apply_corrections.py)). [`LICENSE`](LICENSE) states the reuse terms, and [`CITATION.cff`](CITATION.cff) supplies citation metadata for GitHub. The [`data/CHECKSUMS.sha256`](data/CHECKSUMS.sha256) file can be used to verify that the CSV has not changed.
+The roster can be accessed at [`data/regular_appropriations_acts.csv`](data/regular_appropriations_acts.csv). [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) explains the column formats, row counts, and edge cases, and [`CHANGELOG.md`](CHANGELOG.md) tracks changes across releases. [`corrections/removals_2026-12-30.csv`](corrections/removals_2026-12-30.csv) lists every row removed between `v1.0.0` and `v1.1.1` with its category and rationale, and [`scripts/apply_corrections.py`](scripts/apply_corrections.py) reproduces `v1.1.1` deterministically from `v1.0.0` (verified by [`tests/test_apply_corrections.py`](tests/test_apply_corrections.py)). [`LICENSE`](LICENSE) states the reuse terms, and [`CITATION.cff`](CITATION.cff) supplies citation metadata for GitHub. The [`data/CHECKSUMS.sha256`](data/CHECKSUMS.sha256) file can be used to verify that the CSV has not changed.
 
-To reproduce `v1.1.0` from the archived `v1.0.0` tag:
+To reproduce `v1.1.1` from the archived `v1.0.0` tag:
 
 ```bash
 git show v1.0.0:data/regular_appropriations_acts.csv > /tmp/regular_appropriations_acts_v1.0.0.csv
@@ -47,7 +47,7 @@ Because surviving historical records and reference sources vary by year, a missi
 
 ## Citation, license, and use
 
-This is version 1.1.0 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.0, 2026-12-30), https://www.kevinmcnellis.com/regular-appropriations/. I will add the permanent Zenodo DOI here once the archival release is published. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
+This is version 1.1.1 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.1, 2026-12-30), https://www.kevinmcnellis.com/regular-appropriations/. I will add the permanent Zenodo DOI here once the archival release is published. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
 
 The roster compilation and documentation in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The underlying federal statutes linked in the file are U.S. government works in the public domain (`17 U.S.C. § 105`).
 

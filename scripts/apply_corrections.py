@@ -1,4 +1,4 @@
-"""Purpose: Produce the v1.1.0 (2026-12-30) corrected regular appropriations
+"""Purpose: Produce the v1.1.1 (2026-12-30) corrected regular appropriations
     acts roster and its removals audit table deterministically from the archived
     v1.0.0 (2026-12-17) CSV.
 
@@ -8,7 +8,7 @@ Inputs:
       SHA-256 a6f415b2592fd7ca57afd132059965d8a601376a7a18e7e3f0e972ee7e5cb60d.
 
 Outputs:
-    - data/regular_appropriations_acts.csv (v1.1.0): 2,239 rows, 1,976 distinct
+    - data/regular_appropriations_acts.csv (v1.1.1): 2,239 rows, 1,976 distinct
       citations, UTF-8 (no BOM), QUOTE_ALL, CRLF.
     - corrections/removals_2026-12-30.csv: all 51 removed rows with their
       original 8 columns plus removal_category, reason, and
@@ -58,12 +58,12 @@ REMOVAL_AUDIT_COLUMNS = [
 ]
 REMOVAL_COLUMNS = EXPECTED_COLUMNS + REMOVAL_AUDIT_COLUMNS
 
-# Category A: 31 pre-1843 partial, interim, first-quarter, and add-on acts.
+# Category A: 31 pre-1843 partial, interim, and first-quarter acts.
 # Matched by 3-tuple (funding_period, citation, division) with division == "".
 PRE_1843_REMOVALS: dict[tuple[str, str, str], tuple[str, str]] = {
-    ("CY1795", "Ch. 46, 1 Stat. 438", ""): (
-        "Pre-1843 add-on/further appropriations act rather than a principal full-year regular act.",
-        "Follow-on to principal CY1795 appropriations (Ch. 6 and Ch. 8, 1 Stat. 404–405).",
+    ("CY1795", "Ch. 6, 1 Stat. 404", ""): (
+        "Pre-1843 interim lump-sum military advance (§ 2, $500,000) paired with 1794 militia expedition reimbursement (§ 1).",
+        "Superseded and folded into full-year CY1795 Military and Naval Establishments act (Ch. 46, 1 Stat. 438, Mar. 3, 1795).",
     ),
     ("CY1796", "Ch. 7, 1 Stat. 450", ""): (
         "Pre-1843 partial appropriation for the military establishment.",
@@ -420,7 +420,7 @@ def apply_corrections(
     checksums_path: Path,
     skip_input_hash_check: bool = False,
 ) -> dict[str, object]:
-    """Filter the v1.0.0 roster to v1.1.0 and write corrected outputs atomically."""
+    """Filter the v1.0.0 roster to v1.1.1 and write corrected outputs atomically."""
     # --- Step 1: Validate destinations and read input snapshot once in memory ---
     # Reading once prevents TOCTOU changes between the checksum check and CSV parsing.
     # Input integrity check: enforces exact v1.0.0 SHA-256 unless explicitly bypassed for unit tests.
@@ -506,7 +506,7 @@ def apply_corrections(
 
     # --- Step 3: Validate kept-row uniqueness and retained edge cases ---
     # Check: (funding_period, citation, division, jurisdiction) must be unique across kept rows,
-    # and the four verified genuine acts flagged for retention must remain present.
+    # and the five verified genuine acts flagged for retention must remain present.
     kept_keys = [
         (r["funding_period"], r["citation"], r["division"], r["jurisdiction"])
         for r in kept_rows
@@ -516,6 +516,12 @@ def apply_corrections(
 
     must_stay_checks = {
         "CY1789": any(r["funding_period"] == "CY1789" and r["citation"] == "Ch. 23, 1 Stat. 95" for r in kept_rows),
+        "CY1795_Ch46": any(
+            r["funding_period"] == "CY1795"
+            and r["citation"] == "Ch. 46, 1 Stat. 438"
+            and r["division"] == ""
+            for r in kept_rows
+        ),
         "H1843_6_rows": sum(1 for r in kept_rows if r["funding_period"] == "H1843") == 6,
         "FY1983_CJS": any(
             r["funding_period"] == "FY1983"
@@ -587,7 +593,7 @@ def apply_corrections(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Apply the approved v1.1.0 (2026-12-30) roster corrections to v1.0.0."
+        description="Apply the approved v1.1.1 (2026-12-30) roster corrections to v1.0.0."
     )
     parser.add_argument("--input", type=Path, required=True, help="Path to v1.0.0 CSV.")
     parser.add_argument("--output", type=Path, required=True, help="Destination for corrected CSV.")

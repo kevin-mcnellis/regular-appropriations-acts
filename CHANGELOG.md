@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Minor** (`1.1.0`): New fiscal years added, or batches of newly identified/reclassified acts.
 - **Patch** (`1.0.1`): Typo fixes, corrected dates/citations, or repaired GovInfo links.
 
+## [1.1.1] - 2026-12-30
+
+### Fixed
+- Swapped the `CY1795` military appropriations act pairing in `data/regular_appropriations_acts.csv` and `corrections/removals_2026-12-30.csv` after re-reading the enacted *Statutes at Large* text in `STATUTE-1`:
+  - **Removed `Ch. 6, 1 Stat. 404` (`1794-12-31`):** § 1 reimburses `$1,122,569.01` for the 1794 militia expedition to western Pennsylvania, and § 2 provides a one-sentence `$500,000` lump-sum interim advance *"towards defraying the expense of the military establishment, for the year one thousand seven hundred and ninety-five."*
+  - **Restored `Ch. 46, 1 Stat. 438` (`1795-03-03`):** § 1 appropriates `$1,469,439.29` across 16 itemized Army accounts explicitly *"including the appropriation of five hundred thousand dollars, made for the military establishment for the year one thousand seven hundred and ninety-five, by an act of the present session"*, alongside Gen. Morgan's militia detachment (§ 2), the reappropriated 1794 Naval surplus (§ 3), and 1795 military pensions and presidential contingencies (§ 4).
+- Total counts remain unchanged at **`2,239` entries across `1,976` unique enacted laws** (`810,857` bytes; SHA-256 `91ada02610fc44f01e0f7bd6575bcfb2e05c25f6ce052ccc9e0a44b0cc4a47c7`). `scripts/apply_corrections.py` now includes a retention guard for `CY1795` `Ch. 46, 1 Stat. 438`, and `tests/test_apply_corrections.py` verifies both the kept and removed `CY1795` rows.
+- The prior `v1.1.0` release (`2,239` rows, `1,976` laws, SHA-256 `afa8b97362aa89936787d8205bc2ddc7d2f8fc5abbf864e4c68a5fe33acf2c0e`) remains preserved at Git tag `v1.1.0`.
+
 ## [1.1.0] - 2026-12-30
 
 ### Removed

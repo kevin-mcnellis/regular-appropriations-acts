@@ -1,6 +1,6 @@
 """Purpose: Verify scripts/apply_corrections.py enforces input integrity,
     exact-once exclusion matching, atomic output swapping, and the approved
-    v1.0.0 -> v1.1.0 regular appropriations roster correction.
+    v1.0.0 -> v1.1.1 regular appropriations roster correction.
 
 Inputs:
     - Real v1.0.0 data/regular_appropriations_acts.csv (read-only via git show
@@ -39,10 +39,11 @@ import apply_corrections as ac  # noqa: E402
 # - v1.0.0 baseline: data/regular_appropriations_acts.csv tagged v1.0.0
 #   (2,290 rows, 2,014 laws, SHA-256 a6f415b2592fd7ca57afd132059965d8a601376a7a18e7e3f0e972ee7e5cb60d)
 # - Approved exclusion inventory: Kevin's Dec. 29, 2026 handoff Decisions 2A & 4B
+#   plus Dec. 30, 2026 CY1795 Ch. 6 <-> Ch. 46 swap (v1.1.1)
 #   (31 pre-1843 + 18 modern CR + 2 mid-century = 51 removed rows -> 2,239 rows,
-#   1,976 distinct citations, SHA-256 afa8b97362aa89936787d8205bc2ddc7d2f8fc5abbf864e4c68a5fe33acf2c0e)
+#   1,976 distinct citations, SHA-256 91ada02610fc44f01e0f7bd6575bcfb2e05c25f6ce052ccc9e0a44b0cc4a47c7)
 EXPECTED_V100_SHA256 = "a6f415b2592fd7ca57afd132059965d8a601376a7a18e7e3f0e972ee7e5cb60d"
-EXPECTED_V110_SHA256 = "afa8b97362aa89936787d8205bc2ddc7d2f8fc5abbf864e4c68a5fe33acf2c0e"
+EXPECTED_V111_SHA256 = "91ada02610fc44f01e0f7bd6575bcfb2e05c25f6ce052ccc9e0a44b0cc4a47c7"
 EXPECTED_COLUMNS = [
     "funding_period",
     "act_name",
@@ -289,8 +290,8 @@ class ApplyCorrectionsTests(unittest.TestCase):
                 text=True,
             )
             self.assertIn("kept 2239 rows across 1976 unique citations (removed 51)", result.stdout)
-            # source: approved v1.1.0 output SHA-256 (handoff Decisions 2A & 4B)
-            self.assertEqual(hashlib.sha256(out_csv.read_bytes()).hexdigest(), EXPECTED_V110_SHA256)
+            # source: approved v1.1.1 output SHA-256 (Dec. 30, 2026 CY1795 Ch. 6 <-> Ch. 46 swap)
+            self.assertEqual(hashlib.sha256(out_csv.read_bytes()).hexdigest(), EXPECTED_V111_SHA256)
             # source: POSIX readable permissions expected for repository data files
             self.assertEqual(os.stat(out_csv).st_mode & 0o777, 0o644)
 
@@ -318,7 +319,7 @@ class ApplyCorrectionsTests(unittest.TestCase):
             leftovers = sorted(p.name for p in base.iterdir() if ".tmp" in p.name or ".bak" in p.name)
             self.assertEqual(leftovers, [], f"Temp/backup files left behind: {leftovers}")
 
-    def test_full_v100_to_v110_correction_matches_approved_spec(self) -> None:
+    def test_full_v100_to_v111_correction_matches_approved_spec(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             src = base / "regular_appropriations_acts.csv"
@@ -331,8 +332,8 @@ class ApplyCorrectionsTests(unittest.TestCase):
 
             out_bytes = src.read_bytes()
             self.assertFalse(out_bytes.startswith(b"\xef\xbb\xbf"))
-            # source: approved v1.1.0 output SHA-256 (handoff Decisions 2A & 4B)
-            self.assertEqual(hashlib.sha256(out_bytes).hexdigest(), EXPECTED_V110_SHA256)
+            # source: approved v1.1.1 output SHA-256 (Dec. 30, 2026 CY1795 Ch. 6 <-> Ch. 46 swap)
+            self.assertEqual(hashlib.sha256(out_bytes).hexdigest(), EXPECTED_V111_SHA256)
             # source: v1.0.0 2,291 CRLF lines minus 51 approved removals = 2,240 CRLF lines, 0 bare LF
             self.assertEqual(out_bytes.count(b"\r\n"), 2240)
             self.assertEqual(out_bytes.count(b"\n") - out_bytes.count(b"\r\n"), 0)
@@ -361,9 +362,12 @@ class ApplyCorrectionsTests(unittest.TestCase):
             # source: all 2,239 kept rows must have unique 4-tuple keys
             self.assertEqual(len(set(keys)), 2239)
 
-            # Confirm all four MUST-STAY edge cases remain in the corrected roster (handoff Section 2).
+            # Confirm all MUST-STAY edge cases remain in the corrected roster (handoff Section 2 + v1.1.1 CY1795 swap).
             # source: handoff Section 2 (CY1789 Ch. 23, 1 Stat. 95 retained)
             self.assertTrue(any(r["funding_period"] == "CY1789" and r["citation"] == "Ch. 23, 1 Stat. 95" for r in kept))
+            # source: v1.1.1 CY1795 statutory text review (Ch. 46 full-year act retained; Ch. 6 interim advance removed)
+            self.assertTrue(any((r["funding_period"], r["citation"], r["division"]) == ("CY1795", "Ch. 46, 1 Stat. 438", "") for r in kept))
+            self.assertFalse(any((r["funding_period"], r["citation"], r["division"]) == ("CY1795", "Ch. 6, 1 Stat. 404", "") for r in kept))
             # source: v1.0.0 DATA_DICTIONARY.md (H1843 has 6 transition rows; all retained)
             self.assertEqual(sum(1 for r in kept if r["funding_period"] == "H1843"), 6)
             # source: handoff Section 2 (FY1983 P.L. 97-377 CJS 96 Stat. 1866 retained)
@@ -395,10 +399,12 @@ class ApplyCorrectionsTests(unittest.TestCase):
                 },
             )
 
+            # source: v1.1.1 CY1795 statutory text review (Ch. 6 interim advance moved into removals)
+            self.assertTrue(any((r["funding_period"], r["citation"], r["division"]) == ("CY1795", "Ch. 6, 1 Stat. 404", "") for r in rem_rows))
             # Confirm CHECKSUMS.sha256 matches the written output file.
             self.assertEqual(
                 checksums.read_text(encoding="utf-8"),
-                f"{EXPECTED_V110_SHA256}  {src.name}\n",
+                f"{EXPECTED_V111_SHA256}  {src.name}\n",
             )
 
 

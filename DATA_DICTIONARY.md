@@ -1,6 +1,6 @@
 # Data Dictionary — `regular_appropriations_acts.csv`
 
-**Release:** `v1.1.0` (`2026-12-30`)  
+**Release:** `v1.1.1` (`2026-12-30`)  
 **Coverage:** `CY1789` through `FY2026` (`1789-09-29` to `2026-04-30`)  
 **Dimensions:** `2,239` data rows (`2,240` lines including header) × `8` columns, covering `1,976` unique `citation` values
 
@@ -10,8 +10,8 @@
 |:---------|:------|
 | Encoding | UTF-8 (no BOM) |
 | Format | RFC 4180 CSV, double-quoted fields, CRLF (`\r\n`) line endings |
-| Size | `810,946` bytes |
-| SHA-256 | `afa8b97362aa89936787d8205bc2ddc7d2f8fc5abbf864e4c68a5fe33acf2c0e` |
+| Size | `810,857` bytes |
+| SHA-256 | `91ada02610fc44f01e0f7bd6575bcfb2e05c25f6ce052ccc9e0a44b0cc4a47c7` |
 
 To verify the file locally from inside the `data/` directory:
 
@@ -56,7 +56,7 @@ No other `citation` spans multiple `funding_period` values. Counting total rows 
 
 - **River and Harbor bills:** Excluded following House precedent distinguishing them from general appropriation bills.
 - **Standalone supplemental, deficiency, and continuing appropriations:** Excluded so the roster tracks regular annual appropriations for upcoming fiscal years.
-- **`v1.1.0` removals (`51` rows):** Removed `31` pre-1843 partial, interim, first-quarter, and add-on acts, `18` modern temporary or superseded interim continuing-resolution entries (`FY1981`–`FY1987`, `FY1996`), and `2` mid-century edge cases (`FY1951` `P.L. 81-759`, `ch. I` duplicate DC federal-payment chapter and `FY1975` `P.L. 93-322` one-time special energy R&D act). Every removed row and its reason are documented in [`corrections/removals_2026-12-30.csv`](corrections/removals_2026-12-30.csv) and [`CHANGELOG.md`](CHANGELOG.md). The prior release (`v1.0.0`, `2,290` rows, `2,014` laws) remains archived at Git tag `v1.0.0`.
+- **`v1.1.0`/`v1.1.1` removals (`51` rows):** Removed `31` pre-1843 partial, interim, and first-quarter acts (with `v1.1.1` correcting the CY1795 military pairing by removing interim advance `Ch. 6, 1 Stat. 404` and restoring full-year act `Ch. 46, 1 Stat. 438`), `18` modern temporary or superseded interim continuing-resolution entries (`FY1981`–`FY1987`, `FY1996`), and `2` mid-century edge cases (`FY1951` `P.L. 81-759`, `ch. I` duplicate DC federal-payment chapter and `FY1975` `P.L. 93-322` one-time special energy R&D act). Every removed row and its reason are documented in [`corrections/removals_2026-12-30.csv`](corrections/removals_2026-12-30.csv) and [`CHANGELOG.md`](CHANGELOG.md). The prior releases remain archived at Git tags `v1.0.0` (`2,290` rows, `2,014` laws) and `v1.1.0` (`2,239` rows, `1,976` laws).
 - **`FY2025` has zero rows:** Congress funded federal agencies for FY2025 via a full-year continuing resolution ([P.L. 119-4](https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm)) that referenced prior-year acts rather than reproducing the full text of regular appropriations acts.
 
 ### 4. Historical completeness caveat
