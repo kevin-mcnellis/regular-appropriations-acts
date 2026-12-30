@@ -47,7 +47,7 @@ Because surviving historical records and reference sources vary by year, a missi
 
 ## Citation, license, and use
 
-This is version 1.1.1 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.1, 2026-12-30), https://www.kevinmcnellis.com/regular-appropriations/. I will add the permanent Zenodo DOI here once the archival release is published. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
+This is version 1.1.1 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.1, 2026-12-30), https://www.kevinmcnellis.com/regular-appropriations/. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
 
 The roster compilation and documentation in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The underlying federal statutes linked in the file are U.S. government works in the public domain (`17 U.S.C. § 105`).
 
