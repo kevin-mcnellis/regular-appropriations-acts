@@ -1,5 +1,7 @@
 # Regular Appropriations Acts, 1789–2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25803132.svg)](https://doi.org/10.5281/zenodo.25803132)
+
 The goal of this roster is to provide an authoritative list of the annual appropriations acts enacted since the First Congress through fiscal year 2026. This version is 1.1.2, released December 30, 2026, at [kevinmcnellis.com/regular-appropriations](https://www.kevinmcnellis.com/regular-appropriations/). The original December 17, 2026 release remains archived at tag [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0).
 
 The catalog contains 2,239 entries for 1,976 annual appropriations laws, and each entry links to the official statutory text of each act from the Government Publishing Office's (GPO) GovInfo.
@@ -47,7 +49,7 @@ Because surviving historical records and reference sources vary by year, a missi
 
 ## Citation, license, and use
 
-This is version 1.1.2 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.2, 2026-12-30), https://www.kevinmcnellis.com/regular-appropriations/. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
+This is version 1.1.2 (2026-12-30). To cite the roster: Kevin McNellis, *Regular Appropriations Acts, 1789–2026* (Version 1.1.2, 2026-12-30), Zenodo, https://doi.org/10.5281/zenodo.25803132 (also available at https://www.kevinmcnellis.com/regular-appropriations/). That DOI always resolves to the latest version; the version-specific DOI for `v1.1.2` is https://doi.org/10.5281/zenodo.25803133. See [`CHANGELOG.md`](CHANGELOG.md) for the summary of changes since [`v1.0.0`](https://github.com/kevin-mcnellis/regular-appropriations-acts/tree/v1.0.0) (2026-12-17).
 
 The roster compilation and documentation in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The underlying federal statutes linked in the file are U.S. government works in the public domain (`17 U.S.C. § 105`).
 
