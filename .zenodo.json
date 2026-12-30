@@ -1,7 +1,7 @@
 {
   "title": "Regular Appropriations Acts, 1789–2026",
   "upload_type": "dataset",
-  "description": "A historical roster of 2,290 regular annual U.S. federal appropriations acts (covering 2,014 enacted laws) from the First Congress (CY1789) through fiscal year 2026 (FY2026), with statutory citations, enactment dates, subcommittee/subject jurisdictions, omnibus division identifiers, and links to official GPO GovInfo PDFs. This public release covers the regular-act roster and methodology only; the underlying parsed statutory text corpus, cross-year sentence comparisons, and bill-comparison tools are maintained separately.",
+  "description": "A historical roster of 2,239 regular annual U.S. federal appropriations acts (covering 1,976 enacted laws) from the First Congress (CY1789) through fiscal year 2026 (FY2026), with statutory citations, enactment dates, subcommittee/subject jurisdictions, omnibus division identifiers, and links to official GPO GovInfo PDFs. This public release covers the regular-act roster and methodology only; the underlying parsed statutory text corpus, cross-year sentence comparisons, and bill-comparison tools are maintained separately.",
   "creators": [
     {
       "name": "McNellis, Kevin",
@@ -11,7 +11,8 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "publication_date": "2026-12-30",
   "keywords": [
     "United States Congress",
     "appropriations",

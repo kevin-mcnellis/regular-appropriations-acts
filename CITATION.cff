@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it using the metadata below."
 type: dataset
 title: "Regular Appropriations Acts, 1789–2026"
-abstract: "A historical roster of 2,290 regular annual U.S. federal appropriations acts (covering 2,014 enacted laws) from the First Congress (CY1789) through fiscal year 2026 (FY2026), with statutory citations, enactment dates, subcommittee/subject jurisdictions, omnibus division identifiers, and links to official GPO GovInfo PDFs."
+abstract: "A historical roster of 2,239 regular annual U.S. federal appropriations acts (covering 1,976 enacted laws) from the First Congress (CY1789) through fiscal year 2026 (FY2026), with statutory citations, enactment dates, subcommittee/subject jurisdictions, omnibus division identifiers, and links to official GPO GovInfo PDFs."
 authors:
   - family-names: "McNellis"
     given-names: "Kevin"
     affiliation: "Independent Researcher"
-version: "1.0.0"
-date-released: "2026-12-17"
+version: "1.1.0"
+date-released: "2026-12-30"
 license: "CC-BY-4.0"
 url: "https://www.kevinmcnellis.com/regular-appropriations/"
 repository: "https://github.com/kevin-mcnellis/regular-appropriations-acts"
